@@ -7,6 +7,27 @@ A running journal. Newest entries go at the top. Plain language, written for the
 
 ---
 
+## 2026-11-26 — Day 2: the site is online
+
+**What happened**
+- Studio name: **Executress Studios**.
+- Created the GitHub **organization** `executress-studios` (a free studio account owned by personal accounts, instead of a second login).
+- Created the public repo `executress-studios/executress-studios.github.io` and uploaded the project.
+- Live address: **https://executress-studios.github.io** (still the blank "Astro" starter page).
+- Added **auto-publish** (`.github/workflows/deploy.yml`): every save to `main` rebuilds and republishes in about 30 seconds.
+
+**Hiccups (and what they taught us)**
+- Two GitHub accounts exist: `c-flores-r` (made the org, browser login) and `ChristianFloresR` (Claude's tool login). Fixed by making ChristianFloresR an admin of the org.
+- New orgs block outside apps by default, and editing automation files needs an extra `workflow` permission. Both were granted.
+- GitHub first published the site with its old built-in tool (Jekyll), which turned the README into the homepage. Pages is now set to use **only** our Astro workflow.
+
+**Not done yet**
+- No design yet. Next: 2–3 reference sites.
+- Pages CMS not connected yet.
+- Open: which account is the long-term "owner" (`c-flores-r` or `ChristianFloresR`)? Save points are currently signed as ChristianFloresR (private noreply email).
+
+---
+
 ## 2026-11-25 — Day 1: project created
 
 **What happened**

@@ -11,3 +11,5 @@ If a decision gets reversed, **don't delete it**: mark it `REVERSED` and add the
 | 4 | 2026-11-25 | Core first: Gallery, Commissions, Contact. **News second** | A commissions site's job is getting hired; news can grow the scope | Owner decides news is core | Proposed |
 | 5 | 2026-11-25 | **Git history + tags** for every change; experiments on branches | Experimental project, likely to change; nothing should be unrecoverable | — | Active |
 | 6 | 2026-11-25 | Skills: design-taste-frontend leads design; image-to-code only with references; web-design-guidelines reviews finished code (style rules like Title Case = suggestions only) | Avoid two design skills giving conflicting rules | — | Active |
+| 7 | 2026-11-26 | Studio lives in a GitHub **organization** `executress-studios`, repo `executress-studios.github.io` | Clean URL, brand separate from personal accounts, room for collaborators | Custom domain bought (add it on top, no move needed) | Active |
+| 8 | 2026-11-26 | Pages publishes via **our Astro workflow only** (not GitHub's built-in Jekyll) | Jekyll overwrote the site with the README | — | Active |
