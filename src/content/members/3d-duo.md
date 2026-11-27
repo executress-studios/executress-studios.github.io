@@ -4,7 +4,7 @@ discipline: 3D Production
 role: Modelling, assembly, lookdev, lighting and render
 order: 2
 status: open
-summary: Two 3D generalists who turn character designs into textured, rigged models ready for a game engine.
+summary: Two 3D generalists who model, assemble, light and render, from a single asset to a finished scene.
 tone: "#2c3a3a"
 tools: [Blender, ZBrush, Substance Painter]
 prices:

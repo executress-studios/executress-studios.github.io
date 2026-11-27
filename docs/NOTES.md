@@ -14,7 +14,8 @@ Still on `design/identity-2`.
 - Roster words: **2D Illustration** (was Character Art) and **3D Production** (was 3D Generalists). These come from `discipline:` in each member file.
 - The 3D role line now lists his real skills: modelling, assembly, lookdev, lighting and render.
 - The wide band now shows the in-house pipeline: "From the first sketch to the final render, without leaving the studio." plus 3 stages.
-- **To check**: the 3D page still says "The 3D Duo", "Two 3D generalists" and has prices for rigging and game-ready assets. The owner described one 3D artist with different skills, so these need confirming.
+- Confirmed: the 3D side is **still a duo**. Their summary now matches the skills the owner listed: model, assemble, light, render.
+- **To check**: their price tiers (Character model, Game-ready asset, Rigging) were guesses and don't match those skills. Ask the duo what they actually sell.
 - **Next**: make the 3D work more visible on the landing page once his renders arrive.
 
 ---
