@@ -7,6 +7,34 @@ A running journal. Newest entries go at the top. Plain language, written for the
 
 ---
 
+## 2026-11-27 — Day 3: design debate
+
+**Who's who**
+- **Executor** (owner): runs the business; the sole contact and contract for every commission.
+- **Executress**: lead character artist, the studio's namesake.
+- Affiliates: a 2D animator, and a duo of 3D generalists (shown as one roster entry).
+
+**Agreed** (details in DECISIONS #9–14)
+- Studio-first landing: pitch over art → roster → "How it works" (every commission goes through the Executor) → contact.
+- A page per member/unit with portfolio, prices, info and "Follow" socials.
+- No studio-wide open/closed banner; each member shows their own availability.
+- Full-pipeline "concept to game-ready" packages come later (portfolio in progress).
+
+**Design references**
+- Karelia (green tiles, thin spaced type, line-art ornament): calm, elegant, modular.
+- Cinematic Journal (warm brown, serif headings, brass accent): classy.
+- ASC (black/orange engineering firm): too loud overall; borrow only the small labels (`[ 02 ]`, `01 / 04`) and stat rows.
+- Valve careers page: big list of disciplines as huge type over a darkened photo, one accent color.
+
+**Learned**
+- A tinted background changes how the art's colors look (see glossary: simultaneous contrast).
+
+**Not done yet**
+- Contact method still open (email link, Discord, or a form service).
+- First prototype of the design (on a branch).
+
+---
+
 ## 2026-11-26 — Day 2: the site is online
 
 **What happened**
@@ -65,3 +93,4 @@ Big milestones also get a **tag** (a named bookmark, like `v0.1-starter`) so the
 - **Commit** — a save point. **Tag** — a named bookmark on a save point. **Branch** — a parallel copy for experiments.
 - **Layout shift (CLS)** — page content jumping as images load. Prevented by giving images a width and height (Astro does this automatically).
 - **Checksum** — a file's fingerprint. Used to confirm a downloaded file wasn't altered.
+- **Simultaneous contrast** — colors look different depending on what surrounds them. A green background makes reds look stronger and greens look duller, so art portfolios use near-neutral backgrounds to keep the art's colors honest.
