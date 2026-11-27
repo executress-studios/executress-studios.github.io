@@ -7,6 +7,16 @@ A running journal. Newest entries go at the top. Plain language, written for the
 
 ---
 
+## 2026-11-27 — Day 3 (late night, 3): identity 2 is LIVE
+
+Merged `design/identity-2` into `main` and tagged it **`v0.4-identity-2`**. The live site now has the new look and wording.
+
+**Still stand-ins on the live site**: the contact email, the placeholder seal, the 3D duo's art, texts and price tiers. Prices will be decided later with the duo.
+
+**To undo going live**, ask Claude to "revert the identity 2 merge". That adds a new commit that brings back prototype 1 (tag `v0.3-prototype-1`) without erasing anything.
+
+---
+
 ## 2026-11-27 — Day 3 (late night, 2): new wording
 
 Still on `design/identity-2`.
