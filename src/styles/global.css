@@ -1,0 +1,220 @@
+/* Executress Studios — the whole look lives in these variables.
+   Change a colour or font here and it changes everywhere. */
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+@import '@fontsource-variable/manrope';
+
+:root {
+  /* Colours: near-neutral warm charcoal so the art's own colours stay true */
+  --bg: #121110;
+  --surface: #1a1917;
+  --line: #2b2926;
+  --ink: #ece7df;
+  --muted: #a39d93;
+  --accent: #b99b6b; /* muted brass: used sparingly */
+
+  /* Fonts */
+  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --sans: 'Manrope Variable', system-ui, sans-serif;
+
+  /* Layout */
+  --wrap: min(1240px, 100% - 2 * clamp(20px, 5vw, 64px));
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.wrap {
+  width: var(--wrap);
+  margin-inline: auto;
+}
+
+/* Small spaced label, e.g. "01 — Character Art" */
+.label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.label b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #15120d;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease),
+    transform 0.15s var(--ease);
+}
+
+.btn:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn--ghost:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn .arrow {
+  transition: transform 0.25s var(--ease);
+}
+
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* Link with an underline that draws on hover */
+.link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.35s var(--ease);
+}
+
+.link:hover {
+  background-size: 100% 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Open / closed dot */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7fa57a;
+  box-shadow: 0 0 0 3px rgb(127 165 122 / 0.15);
+}
+
+.status[data-status='closed']::before {
+  background: #8a6f6a;
+  box-shadow: none;
+}
+
+/* Things marked data-enter fade up once when the page loads */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+[data-enter] > * {
+  animation: enter 0.9s var(--ease) both;
+}
+
+[data-enter] > *:nth-child(2) { animation-delay: 0.08s; }
+[data-enter] > *:nth-child(3) { animation-delay: 0.16s; }
+[data-enter] > *:nth-child(4) { animation-delay: 0.24s; }
+[data-enter] > *:nth-child(5) { animation-delay: 0.32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: #15120d;
+}
+
+.skip:focus {
+  top: 1rem;
+}

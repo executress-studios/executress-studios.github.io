@@ -1,16 +1,371 @@
 ---
+// Landing page: who the studio is, the artists, how commissions work.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ArtFrame from '../components/ArtFrame.astro';
+import Sigil from '../components/Sigil.astro';
+
+const members = (await getCollection('members', ({ data }) => !data.hidden)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const pad = (n: number) => String(n).padStart(2, '0');
+
+const steps = [
+  ['Send your request', 'Tell the Executor what you need: the character, the use, and your deadline.'],
+  ['Get a quote and contract', 'One price and one contract for the whole job, even when several artists work on it.'],
+  ['Follow the work', 'Sketches and progress reach you through the Executor at agreed checkpoints.'],
+  ['Receive your files', 'Final files are delivered once the last payment is in, with the usage rights in writing.'],
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base
+  title="Executress Studios"
+  description="Executress Studios: character art and 3D models by commission. One contact and one contract for every project."
+>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text" data-enter>
+        <p class="label"><b>Art studio</b> &nbsp;·&nbsp; Commissions by quote</p>
+        <h1>Character art and 3D models, from one studio</h1>
+        <p class="hero__sub">
+          The Executress designs your character; our 3D duo builds it into a game-ready model.
+          You deal with one person, the Executor, from the first message to the final files.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="/contact/">Request a commission <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href="#artists">See the artists</a>
+        </div>
+      </div>
+      <a class="hero__art" href="/artists/executress/" aria-label="See the Executress's work" data-enter>
+        <ArtFrame tone="#4a2f2a" ratio="4/5" />
+      </a>
+    </div>
+  </section>
+
+  <section id="artists" class="artists">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label"><b>[ 01 ]</b> &nbsp;The artists</p>
+        <h2>Two disciplines under one roof</h2>
+      </div>
+      <div class="roster">
+        <ol class="roster__list">
+          {
+            members.map((m, i) => (
+              <li style={`--i:${i}`}>
+                <a class="roster__row" href={`/artists/${m.id}/`} data-i={i}>
+                  <span class="roster__num label">{pad(i + 1)}</span>
+                  <span class="roster__discipline">{m.data.discipline}</span>
+                  <span class="roster__meta">
+                    <span>{m.data.name}</span>
+                    <span class="status label" data-status={m.data.status}>
+                      {m.data.status === 'open' ? 'Open' : 'Closed'}
+                    </span>
+                  </span>
+                  <span class="roster__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="roster__art" aria-hidden="true">
+          {members.map((m, i) => <ArtFrame tone={m.data.tone} ratio="4/5" class={`roster__frame f${i}`} />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div class="wrap how__grid">
+      <div class="sec-head">
+        <p class="label"><b>[ 02 ]</b> &nbsp;How it works</p>
+        <h2>One contact for every commission</h2>
+        <p class="muted how__lead">
+          Every job, from a single bust to a fully rigged model, runs through the Executor. You
+          never chase several artists for updates or payments.
+        </p>
+      </div>
+      <ol class="steps">
+        {
+          steps.map(([t, d], i) => (
+            <li>
+              <span class="label">{pad(i + 1)}</span>
+              <h3>{t}</h3>
+              <p class="muted">{d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap close__inner">
+      <Sigil size={72} class="close__sigil" />
+      <h2>Commissions start with the Executor</h2>
+      <p class="muted">Send what you have in mind. You get a reply with a quote or the questions needed to make one.</p>
+      <a class="btn" href="/contact/">Request a commission <span class="arrow">→</span></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    min-height: calc(100svh - 72px);
+    display: grid;
+    align-items: center;
+    padding-block: 3rem;
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 6.2vw, 5.6rem);
+    margin-block: 1.4rem 1.6rem;
+  }
+
+  .hero__sub {
+    max-width: 34em;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2.4rem;
+  }
+
+  .hero__art {
+    display: block;
+    max-height: 76svh;
+  }
+
+  .hero__art :global(.art) {
+    max-height: 76svh;
+    width: 100%;
+  }
+
+  /* Section heads */
+  .sec-head h2 {
+    font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+    margin-top: 1rem;
+  }
+
+  section:not(.hero) {
+    padding-block: clamp(5rem, 11vw, 9rem);
+    border-top: 1px solid var(--line);
+  }
+
+  /* Roster: big type list, art changes with the hovered row */
+  .roster {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    margin-top: 3.5rem;
+    align-items: start;
+  }
+
+  .roster__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .roster__row {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    grid-template-areas: 'num discipline arrow' '. meta .';
+    align-items: baseline;
+    gap: 0.3rem 1rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .roster__num {
+    grid-area: num;
+  }
+
+  .roster__discipline {
+    grid-area: discipline;
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 6.4vw, 5.4rem);
+    line-height: 1;
+    color: var(--muted);
+    transition:
+      color 0.4s var(--ease),
+      transform 0.5s var(--ease);
+  }
+
+  .roster__meta {
+    grid-area: meta;
+    display: flex;
+    gap: 1.4rem;
+    align-items: center;
+    font-size: 0.95rem;
+  }
+
+  .roster__arrow {
+    grid-area: arrow;
+    font-size: 1.6rem;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: 0.4s var(--ease);
+  }
+
+  .roster__row:hover .roster__discipline,
+  .roster__row:focus-visible .roster__discipline {
+    color: var(--ink);
+    transform: translateX(10px);
+  }
+
+  .roster__row:hover .roster__arrow,
+  .roster__row:focus-visible .roster__arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .roster__art {
+    position: sticky;
+    top: 110px;
+    display: grid;
+  }
+
+  .roster__art > :global(.roster__frame) {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: scale(0.98);
+    transition:
+      opacity 0.6s var(--ease),
+      transform 0.8s var(--ease);
+  }
+
+  /* First artist's art shows by default; hovering a row swaps it */
+  .roster__art > :global(.f0) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .roster:has([data-i]:hover) .roster__art > :global(.roster__frame) {
+    opacity: 0;
+  }
+
+  .roster:has([data-i='0']:hover) .roster__art > :global(.f0),
+  .roster:has([data-i='1']:hover) .roster__art > :global(.f1),
+  .roster:has([data-i='2']:hover) .roster__art > :global(.f2),
+  .roster:has([data-i='3']:hover) .roster__art > :global(.f3) {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* How it works */
+  .how__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .how__lead {
+    margin-top: 1.4rem;
+    max-width: 28em;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .steps li {
+    background: var(--bg);
+    padding: 2rem;
+    display: grid;
+    gap: 0.8rem;
+    align-content: start;
+    min-height: 15rem;
+  }
+
+  .steps .label {
+    color: var(--accent);
+  }
+
+  .steps h3 {
+    font-size: 1.9rem;
+  }
+
+  .steps p {
+    font-size: 0.95rem;
+  }
+
+  /* Close */
+  .close__inner {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 1.4rem;
+  }
+
+  .close__inner :global(.close__sigil) {
+    color: var(--accent);
+    opacity: 0.8;
+  }
+
+  .close h2 {
+    font-size: clamp(2.4rem, 5.6vw, 4.8rem);
+    max-width: 14em;
+  }
+
+  .close p {
+    max-width: 32em;
+    margin-bottom: 0.8rem;
+  }
+
+  @media (max-width: 900px) {
+    .hero__grid,
+    .roster,
+    .how__grid {
+      grid-template-columns: 1fr;
+    }
+    .hero__art {
+      max-width: 520px;
+    }
+    .roster__art {
+      display: none;
+    }
+    .roster__arrow {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .steps li {
+      min-height: 0;
+    }
+    .hero__actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+    .roster__row {
+      grid-template-columns: 2.2rem 1fr auto;
+    }
+  }
+</style>

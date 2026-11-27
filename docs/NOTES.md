@@ -7,6 +7,27 @@ A running journal. Newest entries go at the top. Plain language, written for the
 
 ---
 
+## 2026-11-27 — Day 3 (later): first design prototype
+
+Built on the branch **`design/prototype-1`**; `main` and the live site are unchanged.
+
+**What exists**
+- Landing page (`src/pages/index.astro`): hero → "The artists" big-type roster (hovering a name swaps the art beside it) → "How it works" (4 steps, all through the Executor) → closing contact button.
+- One page per member (`src/pages/artists/[slug].astro`): name, role, open/closed, portfolio grid, about, tools, prices.
+- Contact page (`src/pages/contact.astro`): an email button plus "what to include in your request".
+- **Members are plain files** in `src/content/members/` (one `.md` each). Edit the text there; the pages update themselves. The 2D animator's file exists but has `hidden: true`.
+- The look lives in `src/styles/global.css` (colours and fonts at the top). The studio sigil is drawn in code (`src/components/Sigil.astro`).
+
+**Stand-ins (must be replaced before going public)**
+- All art is **tinted stand-in panels**. Real art files are needed for the hero, the roster and each portfolio.
+- The email is a fake `commissions@executress.example`.
+- Price tiers (Bust, Full body, Reference sheet; Character model, Game-ready asset, Rigging) are guesses and all say "Quote on request".
+- The 3D duo's names; member "about" texts; Follow links.
+
+**How to see it**: ask Claude to "show the prototype" (it starts a preview on your PC).
+
+---
+
 ## 2026-11-27 — Day 3: design debate
 
 **Who's who**
