@@ -11,7 +11,8 @@
   --line: #2b2926;
   --ink: #ece7df;
   --muted: #a39d93;
-  --accent: #b99b6b; /* muted brass: used sparingly */
+  --accent: #ec7322; /* vivid ember orange, from the studio flame: used sparingly */
+  --accent-deep: #c2401c; /* the flame's red end, for hovers and gradients */
 
   /* Fonts */
   --serif: 'Cormorant Garamond', 'Times New Roman', serif;

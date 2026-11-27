@@ -27,9 +27,9 @@ const gallery = ['4/5', '4/5', '16/10', '1/1', '4/5', '1/1'];
       <p class="intro__summary muted">{d.summary}</p>
       <div class="intro__row">
         <span class="status label" data-status={d.status}>
-          Commissions {d.status === 'open' ? 'open' : 'closed'}
+          {d.status === 'open' ? 'Available for projects' : 'Fully booked'}
         </span>
-        <a class="btn" href={`/contact/?artist=${member.id}`}>Request a commission <span class="arrow">→</span></a>
+        <a class="btn" href={`/contact/?artist=${member.id}`}>Start a project <span class="arrow">→</span></a>
       </div>
     </div>
   </section>
@@ -78,7 +78,7 @@ const gallery = ['4/5', '4/5', '16/10', '1/1', '4/5', '1/1'];
         }
       </div>
       <div>
-        <h2>Commission prices</h2>
+        <h2>Project rates</h2>
         <ul class="prices">
           {
             d.prices.map((p) => (
@@ -93,7 +93,7 @@ const gallery = ['4/5', '4/5', '16/10', '1/1', '4/5', '1/1'];
           }
         </ul>
         <p class="note muted">
-          All commissions are agreed and paid through the Executor. One contract covers the whole job.
+          All projects are agreed and paid through the Executor. One contract covers the whole job.
         </p>
       </div>
     </div>

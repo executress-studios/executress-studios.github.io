@@ -12,7 +12,7 @@ const members = defineCollection({
     role: z.string(), // one short line under the name
     order: z.number(), // position on the roster (1 = first)
     hidden: z.boolean().default(false), // true = page exists in files but isn't shown
-    status: z.enum(['open', 'closed']), // commissions open or closed for this member
+    status: z.enum(['open', 'closed']), // open = available for projects, closed = fully booked
     summary: z.string(), // 1–2 sentences for the roster and the page top
     tone: z.string().default('#3a3128'), // stand-in art colour until real art is added
     tools: z.array(z.string()).default([]),

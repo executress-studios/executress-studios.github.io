@@ -1,10 +1,10 @@
 ---
-// Contact page. Every commission button on the site leads here.
+// Contact page. Every "Start a project" button on the site leads here.
 // TODO (owner): replace the stand-in email below with the real studio address,
 // or swap the button for a form / Discord link once the contact method is decided.
 import Base from '../layouts/Base.astro';
 
-const email = 'commissions@executress.example'; // stand-in address, not real yet
+const email = 'projects@executress.example'; // stand-in address, not real yet
 const include = [
   ['Which artist', 'Executress for character art, the 3D Duo for models, or both.'],
   ['What you need', 'The character or asset, and what it is for: a game, a stream, a print.'],
@@ -13,17 +13,17 @@ const include = [
 ];
 ---
 
-<Base title="Request a commission" description="Request a commission from Executress Studios. Every project goes through the Executor.">
+<Base title="Start a project" description="Start a project with Executress Studios. Every project goes through the Executor.">
   <section class="contact">
     <div class="wrap contact__grid">
       <div data-enter>
         <p class="label"><b>Contact</b> &nbsp;·&nbsp; The Executor</p>
-        <h1>Request a commission</h1>
+        <h1>Start a project</h1>
         <p class="muted lead">
           The Executor handles every quote, contract and payment for the studio. Send one email
           with the details below and you get a reply with a quote or the questions needed to make one.
         </p>
-        <a class="btn" href={`mailto:${email}?subject=Commission%20request`}>Email the Executor <span class="arrow">→</span></a>
+        <a class="btn" href={`mailto:${email}?subject=Project%20request`}>Email the Executor <span class="arrow">→</span></a>
       </div>
       <ol class="include">
         {

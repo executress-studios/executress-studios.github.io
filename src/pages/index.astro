@@ -1,5 +1,5 @@
 ---
-// Landing page: who the studio is, the artists, how commissions work.
+// Landing page: who the studio is, the artists, how projects work.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ArtFrame from '../components/ArtFrame.astro';
@@ -20,19 +20,19 @@ const steps = [
 
 <Base
   title="Executress Studios"
-  description="Executress Studios: character art and 3D models by commission. One contact and one contract for every project."
+  description="Executress Studios: character art and 3D models for games and creators. One contact and one contract for every project."
 >
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__text" data-enter>
-        <p class="label"><b>Art studio</b> &nbsp;·&nbsp; Commissions by quote</p>
+        <p class="label"><b>Art studio</b> &nbsp;·&nbsp; Projects by quote</p>
         <h1>Character art and 3D models, from one studio</h1>
         <p class="hero__sub">
           The Executress designs your character; our 3D duo builds it into a game-ready model.
           You deal with one person, the Executor, from the first message to the final files.
         </p>
         <div class="hero__actions">
-          <a class="btn" href="/contact/">Request a commission <span class="arrow">→</span></a>
+          <a class="btn" href="/contact/">Start a project <span class="arrow">→</span></a>
           <a class="btn btn--ghost" href="#artists">See the artists</a>
         </div>
       </div>
@@ -59,7 +59,7 @@ const steps = [
                   <span class="roster__meta">
                     <span>{m.data.name}</span>
                     <span class="status label" data-status={m.data.status}>
-                      {m.data.status === 'open' ? 'Open' : 'Closed'}
+                      {m.data.status === 'open' ? 'Available' : 'Booked'}
                     </span>
                   </span>
                   <span class="roster__arrow" aria-hidden="true">→</span>
@@ -79,7 +79,7 @@ const steps = [
     <div class="wrap how__grid">
       <div class="sec-head">
         <p class="label"><b>[ 02 ]</b> &nbsp;How it works</p>
-        <h2>One contact for every commission</h2>
+        <h2>One contact for every project</h2>
         <p class="muted how__lead">
           Every job, from a single bust to a fully rigged model, runs through the Executor. You
           never chase several artists for updates or payments.
@@ -102,9 +102,9 @@ const steps = [
   <section class="close">
     <div class="wrap close__inner">
       <Sigil size={72} class="close__sigil" />
-      <h2>Commissions start with the Executor</h2>
+      <h2>Every project starts with the Executor</h2>
       <p class="muted">Send what you have in mind. You get a reply with a quote or the questions needed to make one.</p>
-      <a class="btn" href="/contact/">Request a commission <span class="arrow">→</span></a>
+      <a class="btn" href="/contact/">Start a project <span class="arrow">→</span></a>
     </div>
   </section>
 </Base>
