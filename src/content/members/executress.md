@@ -1,6 +1,6 @@
 ---
 name: Executress
-discipline: Character Art
+discipline: 2D Illustration
 role: Lead character artist
 order: 1
 status: open

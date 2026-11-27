@@ -7,6 +7,18 @@ A running journal. Newest entries go at the top. Plain language, written for the
 
 ---
 
+## 2026-11-27 — Day 3 (late night, 2): new wording
+
+Still on `design/identity-2`.
+- Hero: "2D illustration and 3D worlds, all in one place." / "Bring us the idea. We'll carry it the whole way."
+- Roster words: **2D Illustration** (was Character Art) and **3D Production** (was 3D Generalists). These come from `discipline:` in each member file.
+- The 3D role line now lists his real skills: modelling, assembly, lookdev, lighting and render.
+- The wide band now shows the in-house pipeline: "From the first sketch to the final render, without leaving the studio." plus 3 stages.
+- **To check**: the 3D page still says "The 3D Duo", "Two 3D generalists" and has prices for rigging and game-ready assets. The owner described one 3D artist with different skills, so these need confirming.
+- **Next**: make the 3D work more visible on the landing page once his renders arrive.
+
+---
+
 ## 2026-11-27 — Day 3 (late night): identity 2 on a branch
 
 Built on the branch **`design/identity-2`**. `main` and the live site are unchanged until the owner approves.

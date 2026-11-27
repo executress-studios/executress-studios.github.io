@@ -1,7 +1,7 @@
 ---
 name: The 3D Duo
-discipline: 3D Generalists
-role: Modelling, texturing and game-ready assets
+discipline: 3D Production
+role: Modelling, assembly, lookdev, lighting and render
 order: 2
 status: open
 summary: Two 3D generalists who turn character designs into textured, rigged models ready for a game engine.

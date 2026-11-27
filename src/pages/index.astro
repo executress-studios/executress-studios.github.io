@@ -46,7 +46,7 @@ const steps = [
 
 <Base
   title="Executress Studios"
-  description="Executress Studios: character art and 3D models for games and creators. One contact and one contract for every project."
+  description="Executress Studios: 2D illustration and 3D worlds, from the first sketch to the final render, all in one place."
   overlay
 >
   <section class="hero" data-active="0" style={`--count:${heroPieces.length}`}>
@@ -67,8 +67,8 @@ const steps = [
           <span>Studios</span>
         </h1>
         <p class="hero__sub">
-          <strong>Character art and 3D models, from one studio.</strong>
-          One contact, the Executor, from your first message to the final files.
+          <strong>2D illustration and 3D worlds, all in one place.</strong>
+          Bring us the idea. We'll carry it the whole way.
         </p>
         <div class="hero__actions">
           <a class="btn" href="/contact/">Start a project <span class="arrow">→</span></a>
@@ -145,8 +145,13 @@ const steps = [
       <section class="band" aria-label="Studio promise">
         <Image src={band.src} alt={band.alt} widths={[800, 1280, 1600]} sizes="100vw" class="band__img" />
         <div class="wrap band__text">
-          <p class="label"><b>The studio</b></p>
-          <p class="band__line">One contact. One contract. Every project.</p>
+          <p class="label"><b>In house</b></p>
+          <p class="band__line">From the first sketch to the final render, without leaving the studio.</p>
+          <ol class="band__steps">
+            <li><span class="label">01</span> Illustration</li>
+            <li><span class="label">02</span> Modelling &amp; assembly</li>
+            <li><span class="label">03</span> Lookdev, lighting &amp; render</li>
+          </ol>
         </div>
       </section>
     )
@@ -509,7 +514,7 @@ const steps = [
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(0deg, rgb(18 17 16 / 0.92) 0%, rgb(18 17 16 / 0.5) 28%, transparent 55%);
+    background: linear-gradient(0deg, rgb(18 17 16 / 0.94) 0%, rgb(18 17 16 / 0.6) 38%, transparent 68%);
   }
 
   .band__text {
@@ -519,11 +524,28 @@ const steps = [
   .band__line {
     font-family: var(--display);
     font-weight: 600;
-    font-size: clamp(2.2rem, 5.4vw, 5rem);
+    font-size: clamp(2rem, 4.4vw, 4.2rem);
     line-height: 0.95;
     letter-spacing: -0.04em;
-    max-width: 13em;
+    max-width: 18em;
     margin-top: 1rem;
+  }
+
+  /* The three in-house stages under the band's line */
+  .band__steps {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 1.2rem 0 0;
+    border-top: 1px solid rgb(236 231 223 / 0.18);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 2.6rem;
+    font-size: 0.95rem;
+  }
+
+  .band__steps .label {
+    color: var(--accent);
+    margin-right: 0.5rem;
   }
 
   /* ---------- How it works ---------- */
