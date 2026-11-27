@@ -13,6 +13,8 @@ Merged `design/identity-2` into `main` and tagged it **`v0.4-identity-2`**. The 
 
 **Still stand-ins on the live site**: the contact email, the placeholder seal, the 3D duo's art, texts and price tiers. Prices will be decided later with the duo.
 
+**Focus from here**: the landing page first. The member and contact pages get reworked later to follow it.
+
 **To undo going live**, ask Claude to "revert the identity 2 merge". That adds a new commit that brings back prototype 1 (tag `v0.3-prototype-1`) without erasing anything.
 
 ---
