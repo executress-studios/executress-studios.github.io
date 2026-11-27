@@ -7,6 +7,18 @@ A running journal. Newest entries go at the top. Plain language, written for the
 
 ---
 
+## 2026-11-27 — Day 3 (night): prototype 1 is LIVE
+
+Merged `design/prototype-1` into `main` and tagged it **`v0.3-prototype-1`**. The live site at https://executress-studios.github.io now shows the designed version so the team can see it.
+
+**Still stand-ins on the live site** (fine for showing the team, not yet for clients):
+- The contact email `projects@executress.example` is fake, so the "Email the Executor" button goes nowhere.
+- The 3D duo has no art and no real names; prices are all "Quote on request"; the "about" texts are placeholders.
+
+**To undo going live**, ask Claude to "revert the go-live merge". That adds a new commit that puts back the blank starter (tag `v0.2-online`) without erasing anything.
+
+---
+
 ## 2026-11-27 — Day 3 (evening): the Executress's real art is in
 
 Still on `design/prototype-1`.
