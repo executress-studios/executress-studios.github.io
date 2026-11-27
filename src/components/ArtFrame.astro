@@ -3,7 +3,7 @@
 // With `src` it shows the artwork; without it, a stand-in (a tinted panel with the sigil).
 // Artwork comes from src/lib/art.ts (one folder per member in src/assets/).
 import { Image } from 'astro:assets';
-import Sigil from './Sigil.astro';
+import Seal from './Seal.astro';
 
 interface Props {
   tone?: string;
@@ -21,7 +21,7 @@ const { tone = '#3a3128', src, alt = '', ratio = '4/5', class: className } = Ast
       <Image src={src} alt={alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 50vw, 100vw" />
     ) : (
       <div class="art__stand-in" aria-hidden="true">
-        <Sigil size={120} class="art__sigil" />
+        <Seal size={110} class="art__sigil" />
       </div>
     )
   }
