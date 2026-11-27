@@ -1,0 +1,60 @@
+---
+// The studio seal, redrawn in code from the watermark on the Executress's art.
+// PLACEHOLDER: swap for the original seal file when we have a clean copy
+// (put it in src/assets/brand/ and ask Claude to use it here).
+//
+// variant="full" = rings + "Executress Studios · Estd 2024" + flame (big uses)
+// variant="mark" = ring + flame only (small uses: header, favicon, stand-ins)
+interface Props {
+  size?: number;
+  variant?: 'full' | 'mark';
+  class?: string;
+}
+const { size = 40, variant = 'mark', class: className } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 8); // unique ids if several seals share a page
+
+// Flame: an outer tongue with an inner tongue cut out of it
+const flame =
+  'M100 52 C113 74 130 87 128 113 C126 132 113 145 100 147 C87 145 74 132 72 113 C71 97 81 87 85 74 C88 89 94 96 98 101 C101 86 98 69 100 52 Z ' +
+  'M100 104 C107 113 111 121 109 130 C107 136 103 140 100 141 C97 140 93 136 91 130 C89 121 94 113 100 104 Z';
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 200 200"
+  fill="none"
+  stroke="currentColor"
+  aria-hidden="true"
+>
+  <circle cx="100" cy="100" r="96" stroke-width={variant === 'mark' ? 7 : 1.4} />
+  {
+    variant === 'full' && (
+      <>
+        <circle cx="100" cy="100" r="70" stroke-width="1" />
+        <circle cx="100" cy="100" r="64" stroke-width="1.2" stroke-dasharray="0.1 4" stroke-linecap="round" />
+        <defs>
+          <path id={`top-${uid}`} d="M21 100 A79 79 0 0 1 179 100" />
+          <path id={`bot-${uid}`} d="M10 100 A90 90 0 0 0 190 100" />
+        </defs>
+        <g fill="currentColor" stroke="none" font-family="var(--display)" font-weight="600">
+          <text font-size="15" letter-spacing="4.2">
+            <textPath href={`#top-${uid}`} startOffset="50%" text-anchor="middle">EXECUTRESS STUDIOS</textPath>
+          </text>
+          <text font-size="11" letter-spacing="4">
+            <textPath href={`#bot-${uid}`} startOffset="50%" text-anchor="middle">ESTD · 2024</textPath>
+          </text>
+          <path d="M14 100 l4 -4 l4 4 l-4 4 Z M178 100 l4 -4 l4 4 l-4 4 Z" />
+        </g>
+      </>
+    )
+  }
+  <path
+    d={flame}
+    fill="currentColor"
+    fill-rule="evenodd"
+    stroke="none"
+    transform={variant === 'mark' ? 'translate(100 100) scale(1.12) translate(-100 -100)' : undefined}
+  />
+</svg>

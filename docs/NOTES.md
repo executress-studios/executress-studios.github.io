@@ -7,6 +7,48 @@ A running journal. Newest entries go at the top. Plain language, written for the
 
 ---
 
+## 2026-11-27 — Day 3 (late night, 3): identity 2 is LIVE
+
+Merged `design/identity-2` into `main` and tagged it **`v0.4-identity-2`**. The live site now has the new look and wording.
+
+**Still stand-ins on the live site**: the contact email, the placeholder seal, the 3D duo's art, texts and price tiers. Prices will be decided later with the duo.
+
+**To undo going live**, ask Claude to "revert the identity 2 merge". That adds a new commit that brings back prototype 1 (tag `v0.3-prototype-1`) without erasing anything.
+
+---
+
+## 2026-11-27 — Day 3 (late night, 2): new wording
+
+Still on `design/identity-2`.
+- Hero: "2D illustration and 3D worlds, all in one place." / "Bring us the idea. We'll carry it the whole way."
+- Roster words: **2D Illustration** (was Character Art) and **3D Production** (was 3D Generalists). These come from `discipline:` in each member file.
+- The 3D role line now lists his real skills: modelling, assembly, lookdev, lighting and render.
+- The wide band now shows the in-house pipeline: "From the first sketch to the final render, without leaving the studio." plus 3 stages.
+- Confirmed: the 3D side is **still a duo**. Their summary now matches the skills the owner listed: model, assemble, light, render.
+- **To check**: their price tiers (Character model, Game-ready asset, Rigging) were guesses and don't match those skills. Ask the duo what they actually sell.
+- **Next**: make the 3D work more visible on the landing page once his renders arrive.
+
+---
+
+## 2026-11-27 — Day 3 (late night): identity 2 on a branch
+
+Built on the branch **`design/identity-2`**. `main` and the live site are unchanged until the owner approves.
+
+**What changed** (details in DECISIONS #21–23)
+- **Font**: Instrument Sans for headings, Manrope for text. Cormorant is gone.
+- **Logo**: the studio seal, redrawn in code (`src/components/Seal.astro`). It is a **placeholder**: send the original seal file and it gets swapped in. It's also the new tab icon (`public/favicon.svg`).
+- **Landing hero**: a full screen with "Executress / Studios" huge, one of her pieces shown whole, and a blurred copy of it behind. The 01–05 numbers on the right flip between her first five pieces (the first five in her `art:` list). They only change when clicked.
+- **The artists**: the discipline words are giant. Hovering one shows that artist's cover art *through the letters*. On phones it always shows. The 3D duo shows a tinted glow until they have art.
+- **Wide band**: the couch-foxes piece, edge to edge, with "One contact. One contract. Every project." The band picks the first *wide* piece automatically.
+- **Member pages**: the giant name over a blurred copy of their cover. The role line is orange, no longer in italics.
+- The top bar is see-through over the hero and turns solid when you scroll.
+
+**To try it**: ask Claude to "show identity 2". **To keep it**: say so, and it gets merged and goes live (tag `v0.4-identity-2`). **To drop it**: say so, and the branch is left alone. Nothing on `main` changes.
+
+**Watch for**: the beach wolf (`8.jpeg`, 700px) looks soft when it's the big hero piece. Bigger exports would help.
+
+---
+
 ## 2026-11-27 — Day 3 (night): prototype 1 is LIVE
 
 Merged `design/prototype-1` into `main` and tagged it **`v0.3-prototype-1`**. The live site at https://executress-studios.github.io now shows the designed version so the team can see it.
@@ -46,7 +88,7 @@ Built on the branch **`design/prototype-1`**; `main` and the live site are uncha
 - One page per member (`src/pages/artists/[slug].astro`): name, role, open/closed, portfolio grid, about, tools, prices.
 - Contact page (`src/pages/contact.astro`): an email button plus "what to include in your request".
 - **Members are plain files** in `src/content/members/` (one `.md` each). Edit the text there; the pages update themselves. The 2D animator's file exists but has `hidden: true`.
-- The look lives in `src/styles/global.css` (colours and fonts at the top). The studio sigil is drawn in code (`src/components/Sigil.astro`).
+- The look lives in `src/styles/global.css` (colours and fonts at the top). The studio sigil is drawn in code (`src/components/Sigil.astro`; replaced by `Seal.astro` in identity 2).
 
 **Stand-ins (must be replaced before going public)**
 - All art is **tinted stand-in panels**. Real art files are needed for the hero, the roster and each portfolio.
