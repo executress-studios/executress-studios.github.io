@@ -4,10 +4,14 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ArtFrame from '../components/ArtFrame.astro';
 import Sigil from '../components/Sigil.astro';
+import { artFor } from '../lib/art';
 
 const members = (await getCollection('members', ({ data }) => !data.hidden)).sort(
   (a, b) => a.data.order - b.data.order,
 );
+// Each member's cover piece (first in their art list), or nothing yet = stand-in
+const covers = members.map((m) => artFor(m.id, m.data.name, m.data.art)[0]);
+const lead = covers[0];
 const pad = (n: number) => String(n).padStart(2, '0');
 
 const steps = [
@@ -37,7 +41,7 @@ const steps = [
         </div>
       </div>
       <a class="hero__art" href="/artists/executress/" aria-label="See the Executress's work" data-enter>
-        <ArtFrame tone="#4a2f2a" ratio="4/5" />
+        <ArtFrame tone={members[0].data.tone} src={lead?.src} alt={lead?.alt} ratio="4/5" />
       </a>
     </div>
   </section>
@@ -69,7 +73,7 @@ const steps = [
           }
         </ol>
         <div class="roster__art" aria-hidden="true">
-          {members.map((m, i) => <ArtFrame tone={m.data.tone} ratio="4/5" class={`roster__frame f${i}`} />)}
+          {members.map((m, i) => <ArtFrame tone={m.data.tone} src={covers[i]?.src} alt="" ratio="4/5" class={`roster__frame f${i}`} />)}
         </div>
       </div>
     </div>

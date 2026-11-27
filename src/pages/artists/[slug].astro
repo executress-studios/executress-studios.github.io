@@ -4,6 +4,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ArtFrame from '../../components/ArtFrame.astro';
+import { artFor } from '../../lib/art';
 
 export async function getStaticPaths() {
   const members = await getCollection('members', ({ data }) => !data.hidden);
@@ -14,8 +15,10 @@ const { member } = Astro.props;
 const d = member.data;
 const { Content } = await render(member);
 
-// Stand-in gallery layout until real art is added: tall, wide, square mix
-const gallery = ['4/5', '4/5', '16/10', '1/1', '4/5', '1/1'];
+// Real art from src/assets/<id>/, shown at its own shape.
+// No art yet = six stand-in panels in a tall/wide/square mix.
+const pieces = artFor(member.id, d.name, d.art);
+const standIns = ['4/5', '4/5', '16/10', '1/1', '4/5', '1/1'];
 ---
 
 <Base title={d.name} description={`${d.name}, ${d.discipline.toLowerCase()} at Executress Studios. ${d.summary}`}>
@@ -38,7 +41,11 @@ const gallery = ['4/5', '4/5', '16/10', '1/1', '4/5', '1/1'];
     <div class="wrap">
       <h2 id="work-title" class="label">Portfolio</h2>
       <div class="gallery">
-        {gallery.map((r) => <ArtFrame tone={d.tone} ratio={r} />)}
+        {
+          pieces.length > 0
+            ? pieces.map((p) => <ArtFrame src={p.src} alt={p.alt} ratio={p.ratio} />)
+            : standIns.map((r) => <ArtFrame tone={d.tone} ratio={r} />)
+        }
       </div>
     </div>
   </section>

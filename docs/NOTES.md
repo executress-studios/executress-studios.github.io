@@ -7,6 +7,24 @@ A running journal. Newest entries go at the top. Plain language, written for the
 
 ---
 
+## 2026-11-27 — Day 3 (evening): the Executress's real art is in
+
+Still on `design/prototype-1`.
+
+**How adding art works now**
+1. Drop images (`.jpg`, `.png`, `.webp`) into `src/assets/<member>/`. The folder name must match the member's file: `src/assets/executress/` ↔ `src/content/members/executress.md`. For the 3D duo it will be `src/assets/3d-duo/`.
+2. Optional but recommended: in the member's file, list them under `art:` with a one-line description (`alt`) each. **The first one listed is the cover** (the landing page hero and roster). Unlisted images still appear, after the listed ones, with a generic description.
+3. Astro shrinks and converts every image automatically when the site is built, so a 3000px original doesn't slow the site down.
+
+**What uses it**: the hero and roster show the cover (the hiker piece); the Executress's page shows all five at their own shapes. The 3D duo has no art yet, so they keep the stand-in panels.
+
+**To check later**
+- `8.jpeg` (beach wolf) is only 700px wide and `2.jpeg` (waterfall) 1280px: fine in the grid, soft if ever shown large. Send bigger exports if they exist.
+- The alt descriptions were written by Claude from looking at the pieces; the Executress may want to reword them.
+- Her watermark seal (flame + "Executress Studios, Estd 2024") is a real studio logo. The site still uses the placeholder line sigil; worth deciding whether the seal becomes the site logo.
+
+---
+
 ## 2026-11-27 — Day 3 (later): first design prototype
 
 Built on the branch **`design/prototype-1`**; `main` and the live site are unchanged.

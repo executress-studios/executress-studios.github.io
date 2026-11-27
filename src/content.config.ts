@@ -14,7 +14,10 @@ const members = defineCollection({
     hidden: z.boolean().default(false), // true = page exists in files but isn't shown
     status: z.enum(['open', 'closed']), // open = available for projects, closed = fully booked
     summary: z.string(), // 1–2 sentences for the roster and the page top
-    tone: z.string().default('#3a3128'), // stand-in art colour until real art is added
+    tone: z.string().default('#3a3128'), // stand-in art colour, used while a member has no art yet
+    // Artwork order + descriptions. Images live in src/assets/<this file's name>/.
+    // First = cover on the landing page. See src/lib/art.ts.
+    art: z.array(z.object({ file: z.string(), alt: z.string() })).default([]),
     tools: z.array(z.string()).default([]),
     prices: z
       .array(

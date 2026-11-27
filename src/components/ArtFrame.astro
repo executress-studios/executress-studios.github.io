@@ -1,7 +1,7 @@
 ---
 // A frame for one artwork.
-// Right now it shows a stand-in (a tinted panel with the sigil) until real art is added.
-// When real art arrives: pass `src` (an imported image) and `alt`, and the stand-in disappears.
+// With `src` it shows the artwork; without it, a stand-in (a tinted panel with the sigil).
+// Artwork comes from src/lib/art.ts (one folder per member in src/assets/).
 import { Image } from 'astro:assets';
 import Sigil from './Sigil.astro';
 
