@@ -7,6 +7,45 @@ A running journal. Newest entries go at the top. Plain language, written for the
 
 ---
 
+## 2026-11-27 — Day 3 (evening): the Executress's real art is in
+
+Still on `design/prototype-1`.
+
+**How adding art works now**
+1. Drop images (`.jpg`, `.png`, `.webp`) into `src/assets/<member>/`. The folder name must match the member's file: `src/assets/executress/` ↔ `src/content/members/executress.md`. For the 3D duo it will be `src/assets/3d-duo/`.
+2. Optional but recommended: in the member's file, list them under `art:` with a one-line description (`alt`) each. **The first one listed is the cover** (the landing page hero and roster). Unlisted images still appear, after the listed ones, with a generic description.
+3. Astro shrinks and converts every image automatically when the site is built, so a 3000px original doesn't slow the site down.
+
+**What uses it**: the hero and roster show the cover (the hiker piece); the Executress's page shows all five at their own shapes. The 3D duo has no art yet, so they keep the stand-in panels.
+
+**To check later**
+- `8.jpeg` (beach wolf) is only 700px wide and `2.jpeg` (waterfall) 1280px: fine in the grid, soft if ever shown large. Send bigger exports if they exist.
+- The alt descriptions were written by Claude from looking at the pieces; the Executress may want to reword them.
+- Her watermark seal (flame + "Executress Studios, Estd 2024") is a real studio logo. The site still uses the placeholder line sigil; worth deciding whether the seal becomes the site logo.
+
+---
+
+## 2026-11-27 — Day 3 (later): first design prototype
+
+Built on the branch **`design/prototype-1`**; `main` and the live site are unchanged.
+
+**What exists**
+- Landing page (`src/pages/index.astro`): hero → "The artists" big-type roster (hovering a name swaps the art beside it) → "How it works" (4 steps, all through the Executor) → closing contact button.
+- One page per member (`src/pages/artists/[slug].astro`): name, role, open/closed, portfolio grid, about, tools, prices.
+- Contact page (`src/pages/contact.astro`): an email button plus "what to include in your request".
+- **Members are plain files** in `src/content/members/` (one `.md` each). Edit the text there; the pages update themselves. The 2D animator's file exists but has `hidden: true`.
+- The look lives in `src/styles/global.css` (colours and fonts at the top). The studio sigil is drawn in code (`src/components/Sigil.astro`).
+
+**Stand-ins (must be replaced before going public)**
+- All art is **tinted stand-in panels**. Real art files are needed for the hero, the roster and each portfolio.
+- The email is a fake `commissions@executress.example`.
+- Price tiers (Bust, Full body, Reference sheet; Character model, Game-ready asset, Rigging) are guesses and all say "Quote on request".
+- The 3D duo's names; member "about" texts; Follow links.
+
+**How to see it**: ask Claude to "show the prototype" (it starts a preview on your PC).
+
+---
+
 ## 2026-11-27 — Day 3: design debate
 
 **Who's who**

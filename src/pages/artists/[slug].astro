@@ -1,0 +1,240 @@
+---
+// One page per member, built from src/content/members/<slug>.md.
+// Hidden members get no page.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArtFrame from '../../components/ArtFrame.astro';
+import { artFor } from '../../lib/art';
+
+export async function getStaticPaths() {
+  const members = await getCollection('members', ({ data }) => !data.hidden);
+  return members.map((m) => ({ params: { slug: m.id }, props: { member: m } }));
+}
+
+const { member } = Astro.props;
+const d = member.data;
+const { Content } = await render(member);
+
+// Real art from src/assets/<id>/, shown at its own shape.
+// No art yet = six stand-in panels in a tall/wide/square mix.
+const pieces = artFor(member.id, d.name, d.art);
+const standIns = ['4/5', '4/5', '16/10', '1/1', '4/5', '1/1'];
+---
+
+<Base title={d.name} description={`${d.name}, ${d.discipline.toLowerCase()} at Executress Studios. ${d.summary}`}>
+  <section class="intro">
+    <div class="wrap intro__grid" data-enter>
+      <p class="label"><b>{d.discipline}</b> &nbsp;·&nbsp; Executress Studios</p>
+      <h1>{d.name}</h1>
+      <p class="intro__role">{d.role}</p>
+      <p class="intro__summary muted">{d.summary}</p>
+      <div class="intro__row">
+        <span class="status label" data-status={d.status}>
+          {d.status === 'open' ? 'Available for projects' : 'Fully booked'}
+        </span>
+        <a class="btn" href={`/contact/?artist=${member.id}`}>Start a project <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title" class="label">Portfolio</h2>
+      <div class="gallery">
+        {
+          pieces.length > 0
+            ? pieces.map((p) => <ArtFrame src={p.src} alt={p.alt} ratio={p.ratio} />)
+            : standIns.map((r) => <ArtFrame tone={d.tone} ratio={r} />)
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="details">
+    <div class="wrap details__grid">
+      <div>
+        <h2>About {d.name === 'The 3D Duo' ? 'the duo' : d.name}</h2>
+        <div class="prose muted"><Content /></div>
+        {
+          d.tools.length > 0 && (
+            <div class="tools">
+              <p class="label">Tools</p>
+              <ul>
+                {d.tools.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        {
+          d.follow.length > 0 && (
+            <div class="tools">
+              <p class="label">Follow</p>
+              <ul>
+                {d.follow.map((f) => (
+                  <li>
+                    <a class="link" href={f.url} rel="noopener">
+                      {f.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+      <div>
+        <h2>Project rates</h2>
+        <ul class="prices">
+          {
+            d.prices.map((p) => (
+              <li>
+                <div class="prices__top">
+                  <h3>{p.name}</h3>
+                  <span class="prices__price">{p.price ?? 'Quote on request'}</span>
+                </div>
+                <p class="muted">{p.detail}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="note muted">
+          All projects are agreed and paid through the Executor. One contract covers the whole job.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-block: clamp(4rem, 10vw, 8rem) 3rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(3.4rem, 9vw, 8rem);
+    margin-top: 1.2rem;
+  }
+
+  .intro__role {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    color: var(--accent);
+    margin-top: 0.6rem;
+  }
+
+  .intro__summary {
+    max-width: 36em;
+    margin-top: 1.4rem;
+    font-size: 1.05rem;
+  }
+
+  .intro__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2rem;
+    margin-top: 2.4rem;
+  }
+
+  .work {
+    padding-block: 2rem 6rem;
+  }
+
+  .gallery {
+    margin-top: 1.4rem;
+    columns: 3 280px;
+    column-gap: 1rem;
+  }
+
+  .gallery > :global(.art) {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+
+  .details {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(4rem, 9vw, 7rem);
+  }
+
+  .details__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 7vw, 7rem);
+  }
+
+  .details h2 {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    margin-bottom: 1.6rem;
+  }
+
+  .prose :global(p + p) {
+    margin-top: 1em;
+  }
+
+  .tools {
+    margin-top: 2.4rem;
+  }
+
+  .tools ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.8rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tools li {
+    border: 1px solid var(--line);
+    padding: 0.35rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .prices {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .prices li {
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .prices__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .prices h3 {
+    font-size: 1.7rem;
+  }
+
+  .prices__price {
+    color: var(--accent);
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .prices p {
+    font-size: 0.95rem;
+  }
+
+  .note {
+    margin-top: 1.4rem;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 860px) {
+    .details__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

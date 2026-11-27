@@ -1,0 +1,64 @@
+---
+// A frame for one artwork.
+// With `src` it shows the artwork; without it, a stand-in (a tinted panel with the sigil).
+// Artwork comes from src/lib/art.ts (one folder per member in src/assets/).
+import { Image } from 'astro:assets';
+import Sigil from './Sigil.astro';
+
+interface Props {
+  tone?: string;
+  src?: ImageMetadata;
+  alt?: string;
+  ratio?: string; // e.g. "4/5"
+  class?: string;
+}
+const { tone = '#3a3128', src, alt = '', ratio = '4/5', class: className } = Astro.props;
+---
+
+<figure class:list={['art', className]} style={`--tone:${tone};aspect-ratio:${ratio}`}>
+  {
+    src ? (
+      <Image src={src} alt={alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 50vw, 100vw" />
+    ) : (
+      <div class="art__stand-in" aria-hidden="true">
+        <Sigil size={120} class="art__sigil" />
+      </div>
+    )
+  }
+</figure>
+
+<style>
+  .art {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .art img,
+  .art__stand-in {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease);
+  }
+
+  .art__stand-in {
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(120% 90% at 30% 20%, color-mix(in oklab, var(--tone) 85%, white 6%), transparent 60%),
+      radial-gradient(90% 70% at 80% 90%, color-mix(in oklab, var(--tone) 60%, black), transparent 70%),
+      var(--surface);
+  }
+
+  .art__sigil {
+    color: rgb(236 231 223 / 0.12);
+  }
+
+  a:hover .art img,
+  a:hover .art__stand-in {
+    transform: scale(1.025);
+  }
+</style>
